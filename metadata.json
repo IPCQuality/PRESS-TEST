@@ -1,6 +1,6 @@
 {
-  "name": "MILITARY & STABILITY — Shift Handover",
-  "description": "Aplikasi pencatatan dan penerusan laporan pekerjaan antar-shift produksi dengan sinkronisasi Firebase Cloud dan ekspor Excel.",
+  "name": "PRESS-TEST — Monitoring Uji Tekan & Handover",
+  "description": "Aplikasi PRESS-TEST untuk pencatatan, pemantauan uji tekan, dan penerusan laporan pekerjaan antar-shift produksi dengan sinkronisasi Firebase Cloud dan ekspor Excel.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

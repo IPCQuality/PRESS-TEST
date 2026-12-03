@@ -157,10 +157,10 @@ export function AuthView({ onAuthenticated, sessionNotice }: AuthViewProps) {
               <BrandLogo size={46} />
               <div className="min-w-0">
                 <p className="text-[11px] font-mono font-semibold tracking-wider text-teal-700 dark:text-dark-accent uppercase leading-tight">
-                  Shift Handover Log
+                  Monitoring Uji Tekan &amp; Handover
                 </p>
                 <h1 className="mt-1 text-[17px] sm:text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 leading-tight">
-                  MILITARY &amp; STABILITY
+                  PRESS-TEST
                 </h1>
               </div>
             </div>
@@ -176,7 +176,7 @@ export function AuthView({ onAuthenticated, sessionNotice }: AuthViewProps) {
             </button>
           </div>
           <p className="mt-2.5 text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">
-            Masuk menggunakan akun terdaftar untuk mencatat &amp; memantau handover antar-shift.
+            Masuk menggunakan akun terdaftar untuk mencatat &amp; memantau laporan PRESS-TEST antar-shift.
           </p>
         </div>
 

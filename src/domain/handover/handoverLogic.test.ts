@@ -292,7 +292,7 @@ test('buildHandoverWorkbook menghasilkan 1 worksheet DETAIL DATA modern berwarna
 
   const detailSheet = wb.Sheets['DETAIL DATA'];
   const detailJson = XLSX.utils.sheet_to_json<(string | number)[]>(detailSheet, { header: 1 });
-  assert.equal(detailJson[0][0], 'DATA MILITARY & STABILITY');
+  assert.equal(detailJson[0][0], 'DATA PRESS-TEST');
   assert.deepEqual(detailJson[1], [
     'No',
     'Tanggal',
@@ -331,7 +331,7 @@ test('buildHandoverWorkbook menghasilkan 1 worksheet DETAIL DATA modern berwarna
   assert.equal(detailSheet['L6'].s?.fill?.fgColor?.rgb, 'DCFCE7');
   assert.equal(detailSheet['N4'].v, 1); // rep-2 kategori STABILITY TINGGI
 
-  assert.equal(buildHandoverFilename(), 'Data Military & Stability.xlsx');
+  assert.equal(buildHandoverFilename(), 'Data PRESS-TEST.xlsx');
 
   // Pastikan xlsx-js-style bisa menulis dan membaca ulang buffer XLSX valid
   const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }) as Buffer;

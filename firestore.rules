@@ -137,7 +137,7 @@ service cloud.firestore {
           'updatedAt'
         ])
         && data.id is string && data.id == reportId && isValidId(data.id)
-        && data.workspaceId is string && data.workspaceId == 'military-stability'
+        && data.workspaceId is string && data.workspaceId == 'press-test'
         && data.reportDate is string && data.reportDate.size() == 10 && data.reportDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
         && isValidShift(data.shift)
         && isValidCategory(data.category)
@@ -196,10 +196,10 @@ service cloud.firestore {
     match /handover_reports/{reportId} {
       allow get: if isValidId(reportId)
         && isApprovedUser()
-        && existing().workspaceId == 'military-stability';
+        && existing().workspaceId == 'press-test';
 
       allow list: if isApprovedUser()
-        && resource.data.workspaceId == 'military-stability';
+        && resource.data.workspaceId == 'press-test';
 
       allow create: if isApprovedUser()
         && isValidId(reportId)
@@ -245,7 +245,7 @@ service cloud.firestore {
 
       allow delete: if isValidId(reportId)
         && isVerifiedUser()
-        && existing().workspaceId == 'military-stability'
+        && existing().workspaceId == 'press-test'
         && isAdmin();
     }
   }

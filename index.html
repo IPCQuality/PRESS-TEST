@@ -8,11 +8,10 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
-    <title>MILITARY &amp; STABILITY — Shift Handover</title>
-    <meta name="description" content="Aplikasi pencatatan dan penerusan laporan pekerjaan antar-shift produksi dengan sinkronisasi Firebase Cloud dan ekspor Excel." />
-    <meta property="og:title" content="MILITARY &amp; STABILITY — Shift Handover" />
-    <meta property="og:description" content="Aplikasi pencatatan dan penerusan laporan pekerjaan antar-shift produksi dengan sinkronisasi Firebase Cloud dan ekspor Excel." />
+    <title>PRESS-TEST — Monitoring Uji Tekan &amp; Handover</title>
+    <meta name="description" content="Aplikasi PRESS-TEST untuk pencatatan, pemantauan uji tekan, dan penerusan laporan pekerjaan antar-shift produksi dengan sinkronisasi Firebase Cloud dan ekspor Excel." />
+    <meta property="og:title" content="PRESS-TEST — Monitoring Uji Tekan &amp; Handover" />
+    <meta property="og:description" content="Aplikasi PRESS-TEST untuk pencatatan, pemantauan uji tekan, dan penerusan laporan pekerjaan antar-shift produksi dengan sinkronisasi Firebase Cloud dan ekspor Excel." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,7 +20,7 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('ms_theme_v1');
+          var t = localStorage.getItem('pt_theme_v1');
           var meta = document.querySelector('meta[name="theme-color"]');
           if (t === 'dark') {
             document.documentElement.classList.add('dark');
@@ -112,18 +111,18 @@
 
           return Promise.allSettled(jobs).then(function (results) {
             var swRes = results[0] && results[0].status === 'fulfilled' ? results[0].value : null;
-            if (swRes && swRes.hadController && swRes.unregistered && !safeGetSession('ms_sw_purged_v2')) {
-              safeSetSession('ms_sw_purged_v2', '1');
+            if (swRes && swRes.hadController && swRes.unregistered && !safeGetSession('pt_sw_purged_v2')) {
+              safeSetSession('pt_sw_purged_v2', '1');
               window.location.reload();
             }
           });
         }
 
-        window.__msPurgePwaCaches = purgeAllPwaCaches;
+        window.__ptPurgePwaCaches = purgeAllPwaCaches;
         purgeAllPwaCaches();
 
         function showBootFallback(reason) {
-          if (window.__msBooted) return;
+          if (window.__ptBooted) return;
           var rootEl = document.getElementById('root');
           if (!rootEl) return;
           var isDark = document.documentElement.classList.contains('dark');
@@ -154,16 +153,16 @@
                 }) +
                 '</pre>'
               : '') +
-            '<button id="ms-recover-btn" type="button" style="width:100%;min-height:44px;border:none;border-radius:9999px;background:#0f766e;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">Bersihkan Cache &amp; Muat Ulang</button>' +
+            '<button id="pt-recover-btn" type="button" style="width:100%;min-height:44px;border:none;border-radius:9999px;background:#0f766e;color:#ffffff;font-size:14px;font-weight:600;cursor:pointer">Bersihkan Cache &amp; Muat Ulang</button>' +
             '</div></div>';
 
-          var btn = document.getElementById('ms-recover-btn');
+          var btn = document.getElementById('pt-recover-btn');
           if (btn) {
             btn.addEventListener('click', function () {
-              Promise.resolve(window.__msPurgePwaCaches && window.__msPurgePwaCaches()).finally(function () {
+              Promise.resolve(window.__ptPurgePwaCaches && window.__ptPurgePwaCaches()).finally(function () {
                 try {
-                  sessionStorage.removeItem('ms_sw_purged_v1');
-                  sessionStorage.removeItem('ms_sw_purged_v2');
+                  sessionStorage.removeItem('pt_sw_purged_v1');
+                  sessionStorage.removeItem('pt_sw_purged_v2');
                 } catch (e) {}
                 window.location.replace(window.location.pathname + '?_fresh=' + Date.now());
               });
@@ -172,13 +171,13 @@
         }
 
         window.addEventListener('error', function (ev) {
-          if (window.__msBooted) return;
+          if (window.__ptBooted) return;
           var target = ev && ev.target;
           var isScriptErr = Boolean(target && target.tagName === 'SCRIPT' && target.src);
           var msg = (ev && ev.message) || (isScriptErr ? 'Gagal memuat modul: ' + target.src : '');
-          if (isScriptErr && !safeGetSession('ms_chunk_retry_v1')) {
-            safeSetSession('ms_chunk_retry_v1', '1');
-            Promise.resolve(window.__msPurgePwaCaches && window.__msPurgePwaCaches()).finally(function () {
+          if (isScriptErr && !safeGetSession('pt_chunk_retry_v1')) {
+            safeSetSession('pt_chunk_retry_v1', '1');
+            Promise.resolve(window.__ptPurgePwaCaches && window.__ptPurgePwaCaches()).finally(function () {
               var sep = window.location.search ? '&' : '?';
               window.location.replace(
                 window.location.pathname + window.location.search + sep + '_fresh=' + Date.now() + window.location.hash
@@ -190,7 +189,7 @@
         }, true);
 
         window.setTimeout(function () {
-          if (!window.__msBooted) {
+          if (!window.__ptBooted) {
             showBootFallback('Aplikasi membutuhkan waktu terlalu lama untuk memulai. Coba bersihkan cache browser.');
           }
         }, 12000);
@@ -203,11 +202,11 @@
         <div class="text-center flex flex-col items-center gap-2.5">
           <svg width="44" height="44" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#0F766E" stroke="transparent" stroke-width="1" />
-            <path d="M8 21V11L13.5 17L19 11V21" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M21.5 21H24.5" stroke="#99F6E4" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M7.5 21.5V10.5H11.5C13.2 10.5 14.2 11.6 14.2 13.4C14.2 15.2 13.2 16.3 11.5 16.3H7.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M17.5 10.5H24.5M21 10.5V21.5" stroke="#99F6E4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <p class="text-sm font-bold text-slate-900 dark:text-zinc-100 tracking-tight">
-            MILITARY &amp; STABILITY
+            PRESS-TEST
           </p>
           <p class="text-xs text-slate-500 dark:text-zinc-400">Memuat aplikasi...</p>
         </div>

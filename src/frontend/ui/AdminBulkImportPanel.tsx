@@ -59,7 +59,7 @@ interface AdminBulkImportPanelProps {
   onCancel: () => void;
 }
 
-const SAMPLE_DAILY_REPORT = `MILITARY & STABILITY
+const SAMPLE_DAILY_REPORT = `PRESS-TEST
 Selasa , 24 November 2026
 
 OVERHAUL
@@ -563,7 +563,7 @@ export function AdminBulkImportPanel({
             rows={10}
             value={rawText}
             onChange={(e) => setRawText(e.target.value)}
-            placeholder={`Contoh format:\nMILITARY & STABILITY\nSelasa , 24 November 2026\n\nOVERHAUL\n1. AST4S 50 16L\n*shift 1* : Mesin off\n*Shift 2*: Mesin off\n*Shift 3* off\n...`}
+            placeholder={`Contoh format:\nPRESS-TEST\nSelasa , 24 November 2026\n\nOVERHAUL\n1. AST4S 50 16L\n*shift 1* : Mesin off\n*Shift 2*: Mesin off\n*Shift 3* off\n...`}
             className="w-full px-3.5 py-3 text-xs sm:text-sm font-mono border border-slate-300 dark:border-zinc-700/80 rounded-xl bg-slate-50/50 dark:bg-[#11141A] text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25 focus:border-teal-600 leading-relaxed"
           />
         </div>

@@ -1,6 +1,6 @@
-# MILITARY & STABILITY — Shift Handover
+# PRESS-TEST — Monitoring Uji Tekan & Handover
 
-Aplikasi web pencatatan dan penerusan laporan pekerjaan mesin antar-shift produksi (*Shift 1, Shift 2, Shift 3*) berbasis **Firebase Authentication** dan **Cloud Firestore** dengan ekspor laporan Excel (`.xlsx`).
+Aplikasi web **PRESS-TEST** untuk pencatatan, pemantauan hasil uji tekan, dan penerusan laporan pekerjaan mesin antar-shift produksi (*Shift 1, Shift 2, Shift 3*) berbasis **Firebase Authentication** dan **Cloud Firestore** (`press-test-handover`) dengan ekspor laporan Excel (`.xlsx`).
 
 ---
 

@@ -1394,6 +1394,7 @@ export function parseDailyBulkReport(
 
     // Abaikan judul global di paling atas
     if (
+      /^(?:LAPORAN\s+|REKAP\s+)?PRESS[\s\-]*TEST$/i.test(trimmed) ||
       /^(?:LAPORAN\s+|REKAP\s+)?MILITARY\s*(?:&|DAN|AND)?\s*STABILL?ITY$/i.test(trimmed) ||
       /^(?:SHIFT\s+HANDOVER|HANDOVER\s+SHIFT)$/i.test(trimmed)
     ) {

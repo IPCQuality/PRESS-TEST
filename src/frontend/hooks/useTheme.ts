@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const THEME_STORAGE_KEY = 'ms_theme_v1';
-const THEME_EVENT = 'ms-theme-change';
+const THEME_STORAGE_KEY = 'pt_theme_v1';
+const THEME_EVENT = 'pt-theme-change';
 
 function readInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';

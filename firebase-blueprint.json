@@ -64,7 +64,7 @@
     },
     "HandoverReport": {
       "title": "HandoverReport",
-      "description": "Laporan serah terima pekerjaan antar-shift MILITARY & STABILITY.",
+      "description": "Laporan serah terima uji tekan antar-shift PRESS-TEST.",
       "type": "object",
       "properties": {
         "id": {
@@ -76,8 +76,8 @@
         },
         "workspaceId": {
           "type": "string",
-          "description": "Lingkup plant handover.",
-          "enum": ["military-stability"]
+          "description": "Lingkup plant PRESS-TEST.",
+          "enum": ["press-test"]
         },
         "reportDate": {
           "type": "string",

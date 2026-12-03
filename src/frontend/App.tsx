@@ -426,7 +426,7 @@ export default function App() {
         <div className="text-center flex flex-col items-center gap-2.5">
           <BrandLogo size={44} />
           <p className="text-sm font-bold text-slate-900 dark:text-zinc-100 tracking-tight">
-            MILITARY &amp; STABILITY
+            PRESS-TEST
           </p>
           <p className="text-xs text-slate-500 dark:text-zinc-400">Memuat sesi aplikasi...</p>
         </div>
@@ -453,10 +453,10 @@ export default function App() {
               <BrandLogo size={46} />
               <div className="min-w-0">
                 <p className="text-[11px] font-mono font-semibold tracking-wider text-teal-700 dark:text-dark-accent uppercase leading-tight">
-                  Shift Handover Log
+                  Monitoring Uji Tekan &amp; Handover
                 </p>
                 <h1 className="mt-1 text-[17px] sm:text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 leading-tight">
-                  MILITARY &amp; STABILITY
+                  PRESS-TEST
                 </h1>
               </div>
             </div>
@@ -496,7 +496,7 @@ export default function App() {
                 <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
                   {isRejected
                     ? 'Permintaan pendaftaran akun Anda tidak disetujui oleh Admin. Hubungi Admin jika ini adalah kekeliruan.'
-                    : 'Pendaftaran akun Anda berhasil dicatat, namun akses ke data Shift Handover menunggu persetujuan Admin terlebih dahulu.'}
+                    : 'Pendaftaran akun Anda berhasil dicatat, namun akses ke data PRESS-TEST menunggu persetujuan Admin terlebih dahulu.'}
                 </p>
               </div>
             </div>
@@ -608,10 +608,10 @@ export default function App() {
           <BrandLogo size={36} />
           <div className="min-w-0 leading-tight">
             <p className="text-[10px] font-mono tracking-wider text-slate-500 dark:text-zinc-400 uppercase truncate">
-              Shift Handover
+              Uji Tekan &amp; Handover
             </p>
             <span className="block text-sm font-bold tracking-tight text-slate-900 dark:text-zinc-100 truncate">
-              MILITARY &amp; STABILITY
+              PRESS-TEST
             </span>
           </div>
         </div>
@@ -690,7 +690,7 @@ export default function App() {
                 ) : (
                   <>
                     <span className="md:hidden text-teal-700 dark:text-dark-accent">
-                      MILITARY &amp; STABILITY
+                      PRESS-TEST
                     </span>
                     <span className="hidden md:inline">{activeLabel}</span>
                   </>

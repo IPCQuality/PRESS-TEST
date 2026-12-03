@@ -35,25 +35,26 @@ export function BrandLogo({
         strokeWidth="1"
       />
       <path
-        d="M8 21V11L13.5 17L19 11V21"
+        d="M7.5 21.5V10.5H11.5C13.2 10.5 14.2 11.6 14.2 13.4C14.2 15.2 13.2 16.3 11.5 16.3H7.5"
         className={
           isLight
             ? 'stroke-teal-700 dark:stroke-zinc-100'
             : 'stroke-white dark:stroke-white'
         }
-        strokeWidth="2.4"
+        strokeWidth="2.3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M21.5 21H24.5"
+        d="M17.5 10.5H24.5M21 10.5V21.5"
         className={
           isLight
             ? 'stroke-teal-600 dark:stroke-dark-accent'
             : 'stroke-teal-200 dark:stroke-teal-200'
         }
-        strokeWidth="2.6"
+        strokeWidth="2.4"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

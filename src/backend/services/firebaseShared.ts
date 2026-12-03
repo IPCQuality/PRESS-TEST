@@ -5,16 +5,17 @@ import { auth, firebaseProjectConfig, testFirestoreConnection } from '../config/
 
 export { firebaseProjectConfig, testFirestoreConnection };
 
-export const WORKSPACE_ID = 'military-stability';
+export const WORKSPACE_ID = 'press-test';
 export const PRIMARY_ADMIN_EMAIL = 'suryadi.k94@gmail.com';
 
 const LEGACY_LOCAL_KEYS = [
   'ms_handover_demo_reports_v1',
   'ms_handover_demo_reports_v2',
   'ms_handover_demo_session_v1',
+  'ms_user_profile_cache_v1',
 ];
 
-const USER_PROFILE_CACHE_KEY = 'ms_user_profile_cache_v1';
+const USER_PROFILE_CACHE_KEY = 'pt_user_profile_cache_v1';
 
 export function isFirestoreOfflineError(err: unknown): boolean {
   const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
